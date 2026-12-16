@@ -1,0 +1,29 @@
+name: Airflow DAG import
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  dag-import:
+    runs-on: ubuntu-latest
+    env:
+      AIRFLOW_HOME: ${{ runner.temp }}/gamerec-airflow
+      AIRFLOW__CORE__LOAD_EXAMPLES: "False"
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Install pinned Airflow import environment
+        run: |
+          python -m pip install "apache-airflow==2.10.5" pytest \
+            --constraint https://raw.githubusercontent.com/apache/airflow/constraints-2.10.5/constraints-3.12.txt
+      - name: Check DAG import and task order
+        run: |
+          python -c "import airflow; assert airflow.__version__ == '2.10.5'"
+          python -m pytest -q tests/test_dag_import.py -rs

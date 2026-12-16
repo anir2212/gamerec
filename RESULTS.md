@@ -2,6 +2,10 @@
 
 All numbers on this page come from the **seed-7 synthetic corpus** and local scripts; the monitoring section adds **authored simulated weeks**. They are development measurements, not claims about real players. `runs/` contains the generated JSON files and is ignored by Git; the commands in the README recreate them. The split manifests in `data/manifests/` and the JSON in `evidence/` are committed evidence.
 
+## Airflow DAG import CI setup, 17 December 2026
+
+A new workflow installs pinned Airflow 2.10.5 with Python 3.12 constraints on a fresh GitHub runner and runs `tests/test_dag_import.py`. Its first CI result is pending. The 6 November local DagBag pass remains the only completed Airflow import result at this checkpoint; the 11 December main-environment skip remains a skip. This workflow does not start an Airflow scheduler or execute any pipeline task.
+
 ## Data and offline ranking
 
 `OPENBLAS_NUM_THREADS=1 .venv/bin/python -m recstack.run --seed 7` produced 3,000 interactions from 120 fictional users and 80 games. Per-user temporal splitting gave **1,808 train**, **596 validation**, and **596 test** interactions. Ten users had at most three training interactions; 22 catalog items had at most five, with 27 test events on those items. A user is scored only if they have a novel test item not already owned in training, leaving **97 overall**, **7 short-history**, and **21 cold-item** evaluation users. These small cold denominators matter.
