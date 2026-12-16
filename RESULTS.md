@@ -4,7 +4,7 @@ All numbers on this page come from the **seed-7 synthetic corpus** and local scr
 
 ## Airflow DAG import CI setup, 17 December 2026
 
-A new workflow installs pinned Airflow 2.10.5 with Python 3.12 constraints on a fresh GitHub runner and runs `tests/test_dag_import.py`. Its first CI result is pending. The 6 November local DagBag pass remains the only completed Airflow import result at this checkpoint; the 11 December main-environment skip remains a skip. This workflow does not start an Airflow scheduler or execute any pipeline task.
+A new workflow is intended to install pinned Airflow 2.10.5 with Python 3.12 constraints on a fresh GitHub runner and run `tests/test_dag_import.py`. Its first pushed YAML failed validation before any job started: `runner.temp` was unavailable in job-level `env`. That expression moved to the test step; the corrected CI result is pending. The 6 November local DagBag pass remains the only completed Airflow import result at this checkpoint; the 11 December main-environment skip remains a skip. This workflow does not start an Airflow scheduler or execute any pipeline task.
 
 ## Data and offline ranking
 

@@ -42,7 +42,7 @@ make serve
 
 `make all` runs tests, checks that `data/manifests/*.json` match a fresh computation, writes `runs/synthetic_baselines.json` and `runs/experiment_baseline.json`, and reproduces the committed M7 demo and monitoring evidence. `make deep` and `make tiebreak` reproduce their separately dated, committed protocols. `make pipeline-demo` exercises a fresh local registry; `make monitor` uses it to replay simulated weeks. `make manifest` rewrites split manifests after an intended change. To try the text method after `make serve` starts, request `http://127.0.0.1:18081/recommend?user_id=u015&k=10&method=text`. The API trains the small seeded model on its first request. [Results](RESULTS.md) gives denominators and limitations; [Experiments](EXPERIMENTS.md) records the changes and decisions.
 
-The separate `Airflow DAG import` CI workflow installs Airflow 2.10.5 under Python 3.12 constraints and checks that the DAG imports with the expected task order. Its first run is pending. It does not start a scheduler or execute pipeline tasks.
+The separate `Airflow DAG import` CI workflow is intended to install Airflow 2.10.5 under Python 3.12 constraints and check that the DAG imports with the expected task order. Its first YAML failed validation before a job ran; the corrected CI run is pending. It does not start a scheduler or execute pipeline tasks.
 
 ## Repository map
 
