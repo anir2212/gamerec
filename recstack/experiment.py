@@ -29,6 +29,8 @@ def sample_size_per_arm(p0: float, absolute_lift: float, alpha: float = 0.05,
     p1 = p0 + absolute_lift
     if not (0 < p0 < 1 and 0 < p1 < 1 and 0 < alpha < 1 and 0 < power < 1):
         raise ValueError("invalid probabilities")
+    if absolute_lift == 0:
+        raise ValueError("absolute lift must be nonzero")
     pooled = (p0 + p1) / 2
     z_alpha = NormalDist().inv_cdf(1 - alpha / 2)
     z_power = NormalDist().inv_cdf(power)
