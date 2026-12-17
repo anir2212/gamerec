@@ -22,3 +22,8 @@ def test_power_and_cuped_on_correlated_fixture():
     adjusted, theta = cuped(y.tolist(), pre.tolist())
     assert 0.7 < theta < 1.3
     assert np.var(adjusted) < 0.2 * np.var(y)
+
+
+def test_sample_size_rejects_zero_lift():
+    with pytest.raises(ValueError, match="nonzero"):
+        sample_size_per_arm(0.2, 0.0)

@@ -1,5 +1,9 @@
 # GameRec measured results
 
+## Zero-lift input guard, 17 December 2026 — validation only
+
+`sample_size_per_arm(p0, 0.0)` now raises `ValueError` instead of dividing by zero. The new focused test failed before the fix and passed after it. A later full `pytest -q` run passed **101 tests, 1 skipped** in a disposable Python 3.13 environment with pinned numerical/API packages and system Torch 2.11.0. The skipped Airflow import needs its separate environment. No A/B estimate, model score, saved evidence or `make all` output was rerun or reclassified.
+
 All numbers on this page come from the **seed-7 synthetic corpus** and local scripts; the monitoring section adds **authored simulated weeks**. They are development measurements, not claims about real players. `runs/` contains the generated JSON files and is ignored by Git; the commands in the README recreate them. The split manifests in `data/manifests/` and the JSON in `evidence/` are committed evidence.
 
 ## Airflow DAG import CI setup, 17 December 2026
