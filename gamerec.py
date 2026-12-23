@@ -1,5 +1,4 @@
 """Temporal recommendation baselines and experiment calculations."""
-import argparse
 import hashlib
 import json
 import math
