@@ -204,7 +204,11 @@ def test_champion_route_excludes_owned_games_and_keeps_the_unknown_user_fallback
     unknown = client.get("/recommend", params={"user_id": "new-user", "method": "champion", "genres": "racing"})
     assert unknown.status_code == 200
     assert unknown.json()["method"] == "genre-popularity-fallback"
+    # The fallback did not use the champion table, so it must not cite its version.
+    assert unknown.json()["champion_version"] is None
     assert unknown.json()["items"][0]["genre"] == "racing"
+    known = client.get("/recommend", params={"user_id": "u015", "method": "champion"})
+    assert known.json()["champion_version"] == "v0001"
 
 
 def test_deploy_reports_a_failed_reload_without_claiming_success(tmp_path):

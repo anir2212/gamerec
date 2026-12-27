@@ -105,5 +105,5 @@ def recommend(user_id: str, k: int = Query(10, ge=1, le=20), method: str = "item
             break
     return {"user_id": user_id, "known_user": known,
             "method": method if known else "genre-popularity-fallback",
-            "champion_version": champion_version if method == "champion" else None,
+            "champion_version": champion_version if method == "champion" and known else None,
             "items": selected, "data": "seeded synthetic"}
