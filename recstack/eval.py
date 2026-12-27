@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import math
 import random
-from collections import Counter, defaultdict
+from collections import defaultdict
 
 from recstack.data import Interaction
 from recstack.models import Recommenders

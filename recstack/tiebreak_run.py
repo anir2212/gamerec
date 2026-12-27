@@ -29,7 +29,7 @@ from recstack.contract import rows_digest
 from recstack.deep_run import BASELINES, NEURAL_SEEDS, RERANK_GRID, TOWER_GRID, load_splits, tower_tables
 from recstack.eval import evaluate, evaluate_seeds, paired_difference, seed_averaged_rows
 from recstack.models import Recommenders
-from recstack.score_table import ScoredModels, base_table
+from recstack.score_table import ScoredModels
 
 PROTOCOL = Path("docs/TIEBREAK_PROTOCOL.md")
 SLICES = ("all", "cold_item", "warm_item", "new_user", "warm_user")

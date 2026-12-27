@@ -24,7 +24,7 @@ The next useful comparison needs data with clear rights, real event times and ri
 - The seed-7 fixture contains 120 fictional users, 80 games, and 3,000 interactions. Every user's later plays are held out.
 - Under the original lowest-item-ID tie rule, text won validation NDCG@10 (0.3875 versus 0.3703 for genre content); on the already-known test fixture, genre content scored 0.4026 versus text's 0.3979. The declared fair tie rule changed text's validation score to 0.3096 and selected genre content instead. See [Results](RESULTS.md) for the two dated protocols and their limitations.
 - A two-tower model scored 0.4367 and a LambdaRank re-ranker 0.4292 overall test NDCG@10 under the original tie rule, but paired intervals against text include zero. Content helped over ID-only embeddings on the 21-user low-count-item slice; no never-seen test item was measured.
-- The FastAPI route removes owned games and limits genre concentration. Its champion reload checks the registry hash and corpus; a failed reload leaves the prior table in place. The admin route is loopback-only, not authenticated.
+- The FastAPI route removes owned games and limits genre concentration. Its champion reload checks the registry hash, that the table is the one the champion pointer promoted, and the corpus; a failed reload leaves the prior table in place. The admin route is loopback-only, not authenticated.
 - The pipeline gate blocks a shuffled or failed candidate without changing the champion. Simulated-week monitors raised alerts under authored drift; item-popularity PSI also exceeded its rule-of-thumb threshold in all eight control weeks.
 - The A/B toolkit covers assignment checks, power, CUPED, confidence intervals, and the cost of repeated uncorrected peeks. Its reported uplift is an offline synthetic proxy.
 
@@ -42,7 +42,7 @@ make serve
 
 `make all` runs tests, checks that `data/manifests/*.json` match a fresh computation, writes `runs/synthetic_baselines.json` and `runs/experiment_baseline.json`, and reproduces the committed M7 demo and monitoring evidence. `make deep` and `make tiebreak` reproduce their separately dated, committed protocols. `make pipeline-demo` exercises a fresh local registry; `make monitor` uses it to replay simulated weeks. `make manifest` rewrites split manifests after an intended change. To try the text method after `make serve` starts, request `http://127.0.0.1:18081/recommend?user_id=u015&k=10&method=text`. The API trains the small seeded model on its first request. [Results](RESULTS.md) gives denominators and limitations; [Experiments](EXPERIMENTS.md) records the changes and decisions.
 
-The separate `Airflow DAG import` CI workflow installs Airflow 2.10.5 under Python 3.12 constraints and checks that the DAG imports with the expected task order. The first pushed YAML failed validation before a job ran; the corrected PR #7 job passed 1/1 test. It does not start a scheduler or execute pipeline tasks.
+The separate `Airflow DAG import` CI workflow installs Airflow 2.10.5 under Python 3.12 constraints and checks that the DAG imports with the expected task order. The first pushed YAML failed validation before a job ran; the corrected PR #7 job passed 1/1 test. It does not start a scheduler or execute pipeline tasks. A second `Tests` workflow installs `requirements.txt` under Python 3.12, runs the pytest suite (the DAG import test skips there) and checks both committed split manifests on every pull request and push to `main`.
 
 ## Repository map
 
