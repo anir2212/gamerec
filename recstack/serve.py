@@ -55,9 +55,12 @@ def reload_champion(request: Request):
         raise HTTPException(409, "no champion is registered")
     models = trained_models()
     try:
-        table, user_ids, item_ids, _ = registry.load(pointer["version"])
+        table, user_ids, item_ids, metadata = registry.load(pointer["version"])
     except RegistryError as error:
         raise HTTPException(409, f"champion refused: {error}") from error
+    if metadata["scores_sha256"] != pointer.get("scores_sha256"):
+        # The pointer pins the table the gate promoted; a rewritten version is not that table.
+        raise HTTPException(409, "champion refused: its score table is not the one that was promoted")
     if user_ids != models.user_ids or item_ids != models.item_ids:
         raise HTTPException(409, "champion refused: its users or items differ from this service's corpus")
     with _champion_lock:

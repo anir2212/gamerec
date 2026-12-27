@@ -11,7 +11,7 @@ from fastapi.testclient import TestClient
 from recstack import pipeline, serve
 from recstack.pipeline import PipelineConfig, run_pipeline
 from recstack.pipeline_demo import snapshot
-from recstack.registry import Registry, RegistryError
+from recstack.registry import Registry, RegistryError, sha256_file
 from recstack.serve import app, trained_models
 
 
@@ -246,3 +246,22 @@ def test_dag_file_steps_match_the_pipeline_without_needing_airflow():
     steps = next(ast.literal_eval(node.value) for node in tree.body
                  if isinstance(node, ast.Assign) and node.targets[0].id == "STEPS")
     assert steps == pipeline.STEPS
+
+
+def test_reload_refuses_a_version_rewritten_after_promotion(tmp_path):
+    client = TestClient(app)
+    add_table(tmp_path / "registry", ranked_table(40))
+    client.post("/admin/reload")
+    served = recommended(client)
+    # Rewrite v0001 consistently (new table and matching metadata hash), as a rerun or a
+    # manual copy could; the pointer still holds the hash of the table the gate promoted.
+    version_dir = tmp_path / "registry" / "versions" / "v0001"
+    base = trained_models()
+    np.savez(version_dir / "scores.npz", table=ranked_table(41),
+             user_ids=np.array(base.user_ids), item_ids=np.array(base.item_ids))
+    metadata = json.loads((version_dir / "metadata.json").read_text())
+    metadata["scores_sha256"] = sha256_file(version_dir / "scores.npz")
+    (version_dir / "metadata.json").write_text(json.dumps(metadata))
+    response = client.post("/admin/reload")
+    assert response.status_code == 409 and "promoted" in response.json()["detail"]
+    assert recommended(client) == served
